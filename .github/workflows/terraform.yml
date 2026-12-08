@@ -1,11 +1,9 @@
-
 name: Terraform CI/CD
 
 on:
   push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
@@ -17,7 +15,7 @@ jobs:
         working-directory: terraform
 
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Terraform
@@ -36,16 +34,14 @@ jobs:
         run: terraform plan -out=tfplan
 
       - name: Terraform Apply
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: terraform apply -auto-approve tfplan
 
-      - name: Verify generated file
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        run: cat ../application/config.txt
-
-      - name: Upload generated file
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+      - name: Upload Terraform Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: application-config
-          path: application/config.txt
+          name: terraform-files
+          path: |
+            terraform/application.txt
+            terraform/database.txt
+            terraform/configuration.txt
+          if-no-files-found: error
