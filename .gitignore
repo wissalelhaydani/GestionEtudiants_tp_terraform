@@ -1,6 +1,19 @@
+# Fichiers temporaires Terraform
 .terraform/
+
+# Fichiers d'état Terraform
 *.tfstate
 *.tfstate.*
+
+# Fichiers de plan
 *.tfplan
+tfplan
+
+# Logs
 crash.log
+
+# Fichiers générés localement
 application/config.txt
+terraform/application.txt
+terraform/database.txt
+terraform/configuration.txt
